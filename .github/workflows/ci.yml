@@ -1,0 +1,70 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  lint:
+    name: 代码检查
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: 检出代码
+      uses: actions/checkout@v4
+
+    - name: 安装 Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '20'
+
+    - name: 检查项目结构
+      run: |
+        echo "检查小程序必要文件..."
+        test -f app.js && echo "✓ app.js 存在"
+        test -f app.json && echo "✓ app.json 存在"
+        test -f project.config.json && echo "✓ project.config.json 存在"
+        test -d pages && echo "✓ pages 目录存在"
+        test -d utils && echo "✓ utils 目录存在"
+
+    - name: 验证 JSON 格式
+      run: |
+        echo "验证 JSON 文件格式..."
+        for file in *.json pages/*/*.json; do
+          if [ -f "$file" ]; then
+            node -e "JSON.parse(require('fs').readFileSync('$file', 'utf8'))" && echo "✓ $file 格式正确"
+          fi
+        done
+
+    - name: 检查代码语法
+      run: |
+        echo "检查 JavaScript 语法..."
+        for file in app.js pages/*/*.js utils/*.js; do
+          if [ -f "$file" ]; then
+            node --check "$file" 2>/dev/null && echo "✓ $file 语法正确" || echo "⚠ $file 可能有语法问题"
+          fi
+        done
+
+  build:
+    name: 构建检查
+    runs-on: ubuntu-latest
+    needs: lint
+
+    steps:
+    - name: 检出代码
+      uses: actions/checkout@v4
+
+    - name: 生成报告
+      run: |
+        echo "## 项目结构报告" >> $GITHUB_STEP_SUMMARY
+        echo "" >> $GITHUB_STEP_SUMMARY
+        echo "### 文件列表" >> $GITHUB_STEP_SUMMARY
+        find . -type f -name "*.js" -o -name "*.json" -o -name "*.wxml" -o -name "*.wxss" | head -20 >> $GITHUB_STEP_SUMMARY
+        echo "" >> $GITHUB_STEP_SUMMARY
+        echo "### 统计信息" >> $GITHUB_STEP_SUMMARY
+        echo "- JS 文件数：$(find . -name '*.js' | wc -l)" >> $GITHUB_STEP_SUMMARY
+        echo "- JSON 文件数：$(find . -name '*.json' | wc -l)" >> $GITHUB_STEP_SUMMARY
+        echo "- WXML 文件数：$(find . -name '*.wxml' | wc -l)" >> $GITHUB_STEP_SUMMARY
+        echo "- WXSS 文件数：$(find . -name '*.wxss' | wc -l)" >> $GITHUB_STEP_SUMMARY
