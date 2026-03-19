@@ -1,0 +1,94 @@
+/* pages/result/result.wxss */
+.container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 30rpx;
+}
+
+.result-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx 0;
+}
+
+.back-btn {
+  width: auto;
+  height: 64rpx;
+  line-height: 64rpx;
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  border-radius: 32rpx;
+  font-size: 24rpx;
+  padding: 0 32rpx;
+  border: none;
+}
+
+.title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #ffffff;
+}
+
+.image-section {
+  background: #ffffff;
+  border-radius: 24rpx;
+  overflow: hidden;
+  margin: 30rpx 0;
+}
+
+.result-image {
+  width: 100%;
+  min-height: 500rpx;
+  display: block;
+}
+
+.info-section {
+  background: #ffffff;
+  border-radius: 24rpx;
+  padding: 40rpx;
+}
+
+.prompt-box {
+  margin-bottom: 32rpx;
+}
+
+.info-label {
+  display: block;
+  font-size: 24rpx;
+  color: #999;
+  margin-bottom: 12rpx;
+}
+
+.prompt-text {
+  display: block;
+  font-size: 28rpx;
+  color: #333;
+  line-height: 1.6;
+}
+
+.action-btns {
+  display: flex;
+  flex-direction: row;
+  gap: 20rpx;
+}
+
+.action-btn {
+  flex: 1;
+  height: 88rpx;
+  line-height: 88rpx;
+  border-radius: 44rpx;
+  font-size: 28rpx;
+  font-weight: bold;
+  border: none;
+}
+
+.save-btn {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #ffffff;
+}
+
+.share-btn {
+  background: #f5f5f5;
+  color: #333;
+}

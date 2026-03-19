@@ -1,0 +1,53 @@
+<!--pages/index/index.wxml-->
+<view class="container">
+  <view class="header">
+    <text class="title">AI 图片生成</text>
+    <text class="subtitle">基于 NanoBanana API</text>
+  </view>
+
+  <view class="form-section">
+    <view class="input-group">
+      <text class="label">描述提示词</text>
+      <textarea
+        class="textarea"
+        placeholder="请输入想要生成的图片描述，例如：一只在阳光下玩耍的小猫"
+        value="{{prompt}}"
+        bindinput="onPromptInput"
+        maxlength="500"
+      />
+    </view>
+
+    <view class="input-group">
+      <text class="label">图片尺寸</text>
+      <picker mode="selector" range="{{sizeOptions}}" value="{{sizeIndex}}" bindchange="onSizeChange">
+        <view class="picker">
+          {{sizeOptions[sizeIndex]}}
+        </view>
+      </picker>
+    </view>
+
+    <view class="input-group">
+      <text class="label">风格选择</text>
+      <picker mode="selector" range="{{styleOptions}}" value="{{styleIndex}}" bindchange="onStyleChange">
+        <view class="picker">
+          {{styleOptions[styleIndex]}}
+        </view>
+      </picker>
+    </view>
+
+    <button class="generate-btn" bindtap="generateImage" loading="{{loading}}" disabled="{{loading}}">
+      {{loading ? '生成中...' : '生成图片'}}
+    </button>
+  </view>
+
+  <view class="history-section" wx:if="{{historyList.length > 0}}">
+    <text class="section-title">生成历史</text>
+    <scroll-view class="history-scroll" scroll-x>
+      <view class="history-list">
+        <view class="history-item" wx:for="{{historyList}}" wx:key="id" bindtap="viewHistory" data-item="{{item}}">
+          <image class="history-thumb" src="{{item.thumbUrl}}" mode="aspectFill" />
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+</view>

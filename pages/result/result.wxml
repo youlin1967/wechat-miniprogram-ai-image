@@ -1,0 +1,30 @@
+<!--pages/result/result.wxml-->
+<view class="container">
+  <view class="result-header">
+    <button class="back-btn" bindtap="goBack">返回</button>
+    <text class="title">生成结果</text>
+  </view>
+
+  <view class="image-section">
+    <image
+      class="result-image"
+      src="{{imageUrl}}"
+      mode="widthFix"
+      lazy-load
+      bindload="onImageLoad"
+      binderror="onImageError"
+    />
+  </view>
+
+  <view class="info-section">
+    <view class="prompt-box">
+      <text class="info-label">提示词</text>
+      <text class="prompt-text">{{prompt}}</text>
+    </view>
+
+    <view class="action-btns">
+      <button class="action-btn save-btn" bindtap="saveImage">保存到相册</button>
+      <button class="action-btn share-btn" bindtap="shareImage">分享</button>
+    </view>
+  </view>
+</view>

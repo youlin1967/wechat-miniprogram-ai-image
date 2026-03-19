@@ -1,0 +1,10 @@
+{
+  "appid": "YOUR_APPID",
+  "setting": {
+    "urlCheck": true,
+    "es6": true,
+    "enhance": true,
+    "compileHotReLoad": true
+  },
+  "condition": {}
+}
